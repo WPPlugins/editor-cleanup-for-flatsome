@@ -4,11 +4,17 @@ defined( 'FDP_ECFF_PLUGIN_DIR' ) || exit;
 if( isset( $_GET['page'] ) && in_array( $_GET['page'],array( 'eos_dp_ecff','eos_dp_ecff_outer','eos_dp_ecff_inner','eos_dp_ecff_loading' ) ) ){
   //Clean settings page and load scripts
   remove_all_actions( 'parse_request' );
-  add_action( 'admin_init','eos_dp_remove_other_admin_notices' );
-  add_action( 'admin_enqueue_scripts', 'eos_dp_scripts',999999 );
-  add_action( 'admin_enqueue_scripts', 'eos_dp_dequeue_stylesheets',999999 );
-  add_action( 'admin_head', 'eos_dp_dequeue_stylesheets',999999 );
-  add_action( 'admin_print_scripts', 'eos_dp_dequeue_stylesheets',999999 );
+  if( function_exists( 'eos_dp_remove_other_admin_notices' ) ){
+    add_action( 'admin_init','eos_dp_remove_other_admin_notices' );
+  }
+  if( function_exists( 'eos_dp_scripts' ) ){
+    add_action( 'admin_enqueue_scripts', 'eos_dp_scripts',999999 );
+  }
+  if( function_exists( 'eos_dp_dequeue_stylesheets' ) ){
+    add_action( 'admin_enqueue_scripts', 'eos_dp_dequeue_stylesheets',999999 );
+    add_action( 'admin_head', 'eos_dp_dequeue_stylesheets',999999 );
+    add_action( 'admin_print_scripts', 'eos_dp_dequeue_stylesheets',999999 );
+  }
   //Add notice to the footer
   add_action( 'fdp_after_save_button',function(){
     ?>

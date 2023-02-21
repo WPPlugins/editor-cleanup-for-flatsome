@@ -10,7 +10,7 @@
 */
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
-define( 'FDP_ECFF_MU_VERSION','0.0.1' );
+define( 'FDP_ECFF_MU_VERSION','0.0.2' );
 
 if( isset( $_GET['app'] ) && 'uxbuilder' === $_GET['app'] && isset( $_GET['action'] ) && 'edit' === $_GET['action'] ){
   add_filter( 'fdp_backend_plugins',function( $plugins ){
