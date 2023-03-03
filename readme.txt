@@ -1,9 +1,10 @@
 === Editor Cleanup For Flatsome: FDP add-on to clean up the Flatsome UX Builder ===
 Contributors: giuse
+Donate link: https://www.buymeacoffee.com/josem
 Tags:  cleanup, flatsome, ux builder, debugging, conflicts
 Requires at least: 4.6
 Tested up to: 6.2
-Stable tag: 0.0.2
+Stable tag: 0.0.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -48,8 +49,11 @@ Read also <a href="https://freesoul-deactivate-plugins.com/editor-cleanup-for-fl
 == Changelog ==
 
 
+= 0.0.3 =
+*Fix: admin submenu item not visible if FDP version < 1.9.5.2
+
 = 0.0.2 =
-*Fixl fatal error in the plugin settings page
+*Fix: fatal error in the plugin settings page
 
 = 0.0.1 =
 *Initial release
