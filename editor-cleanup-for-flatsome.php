@@ -6,7 +6,7 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-flatsome
 Domain Path: /languages/
-Version: 0.0.3
+Version: 0.0.4
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,13 +19,13 @@ GNU General Public License for more details.
 */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 
-define( 'FDP_ECFF_PLUGIN_VERSION','0.0.3' );
+define( 'FDP_ECFF_PLUGIN_VERSION','0.0.4' );
 
 if( is_admin() ){
   define( 'FDP_ECFF_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
   add_action( 'after_setup_theme',function(){
     define( 'FDP_ECFF_PLUGINS_DIR', untrailingslashit( dirname( __DIR__ ) ) );
-    if( defined( 'EOS_DP_VERSION' ) && defined( 'EOS_DP_PLUGIN_DIR' ) && class_exists( 'Flatsome_Base_Registration' ) ){
+    if( defined( 'EOS_DP_VERSION' ) && defined( 'EOS_DP_PLUGIN_DIR' ) && ( wp_doing_ajax() || class_exists( 'Flatsome_Base_Registration' ) ) ){
       if( version_compare( '1.9.4.2',EOS_DP_VERSION ) < 0 ){
         define( 'FDP_ECFF_PLUGIN_FILE', untrailingslashit( plugin_basename( __FILE__ ) ) );
         define( 'FDP_ECFF_PLUGIN_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
