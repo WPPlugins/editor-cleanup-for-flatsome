@@ -6,7 +6,6 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-flatsome
 Domain Path: /languages/
-Requires Plugins: freesoul-deactivate-plugins
 Version: 0.0.5
 */
 /*  This program is free software; you can redistribute it and/or modify
