@@ -6,7 +6,8 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-flatsome
 Domain Path: /languages/
-Version: 0.0.4
+Requires Plugins: freesoul-deactivate-plugins
+Version: 0.0.5
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -17,22 +18,22 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 */
-defined( 'ABSPATH' ) || exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
-define( 'FDP_ECFF_PLUGIN_VERSION','0.0.4' );
+define( 'FDP_ECFF_PLUGIN_VERSION','0.0.5' );
+define( 'FDP_ECFF_PLUGIN_FILE', untrailingslashit( plugin_basename( __FILE__ ) ) );
+define( 'FDP_ECFF_PLUGIN_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
+define( 'FDP_ECFF_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
+define( 'FDP_ECFF_PLUGINS_DIR', untrailingslashit( dirname( __DIR__ ) ) );
 
 if( is_admin() ){
-  define( 'FDP_ECFF_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
+  if( wp_doing_ajax() && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_dp' ) ){
+    require_once FDP_ECFF_PLUGIN_DIR.'/admin/ecff-ajax.php';
+  }
   add_action( 'after_setup_theme',function(){
-    define( 'FDP_ECFF_PLUGINS_DIR', untrailingslashit( dirname( __DIR__ ) ) );
     if( defined( 'EOS_DP_VERSION' ) && defined( 'EOS_DP_PLUGIN_DIR' ) && ( wp_doing_ajax() || class_exists( 'Flatsome_Base_Registration' ) ) ){
-      if( version_compare( '1.9.4.2',EOS_DP_VERSION ) < 0 ){
-        define( 'FDP_ECFF_PLUGIN_FILE', untrailingslashit( plugin_basename( __FILE__ ) ) );
-        define( 'FDP_ECFF_PLUGIN_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
+      if( version_compare( '2.1.6',EOS_DP_VERSION ) < 0 ){
         require_once FDP_ECFF_PLUGIN_DIR.'/admin/ecff-admin.php';
-        if( defined( 'DOING_AJAX' ) && DOING_AJAX && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_dp' ) ){
-          require_once FDP_ECFF_PLUGIN_DIR.'/admin/ecff-ajax.php';
-        }
       }
     }
     elseif( defined( 'EOS_DP_VERSION' ) && !class_exists( 'Flatsome_Base_Registration' ) ){
